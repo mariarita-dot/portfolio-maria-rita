@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quarto Portfólio</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- tela de carregamento -->
+  <div id="loader">
+    <div class="loader-box">
+      <div class="loader-title" data-i18n="loading">carregando quarto…</div>
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- barra superior: idioma + portfólio formal -->
+  <nav id="topbar">
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button data-lang="pt">PT</button><button data-lang="en">EN</button>
+    </div>
+    <a id="to-portfolio" href="portfolio.html"><span data-i18n="portfolio">Portfólio</span> →</a>
+  </nav>
+
+  <!-- dicas -->
+  <div id="hud">
+    <div class="hud-name" id="hud-name"></div>
+    <div class="hud-tips">
+      <span data-i18n="tipRotate">🖱️ arraste: girar</span>
+      <span data-i18n="tipPan">🖱️ botão direito / 2 dedos: mover</span>
+      <span data-i18n="tipZoom">🔍 roda: zoom</span>
+      <button class="hud-hl" id="hud-open" data-i18n="tipPC">💻 clique no computador</button>
+    </div>
+  </div>
+  <div id="hover-tag"></div>
+  <button id="pc-callout" hidden><span class="pc-bubble" data-i18n="callout">clique aqui!</span><span class="pc-arrow">▼</span></button>
+
+  <!-- desktop estilo XP (aparece ao dar zoom na tela) -->
+  <div id="xp" aria-hidden="true">
+    <div id="xp-boot"><div class="boot-logo"><span></span><span></span><span></span><span></span></div><div class="boot-text" data-i18n="welcome">bem-vindo</div></div>
+    <div id="xp-desktop">
+      <div id="xp-icons"></div>
+      <div id="xp-windows"></div>
+    </div>
+    <div id="xp-start-menu" hidden>
+      <div class="sm-head"><div class="sm-avatar" id="sm-avatar"></div><b id="sm-name"></b></div>
+      <div class="sm-body">
+        <ul class="sm-left" id="sm-left"></ul>
+        <ul class="sm-right">
+          <li data-open="about" data-i18n="smDocs">📂 Meus documentos</li>
+          <li data-open="models" data-i18n="smModels">🧊 Modelos 3D</li>
+          <li data-open="experience" data-i18n="smExp">💼 Experiência</li>
+          <li data-open="skills" data-i18n="smSkills">⚙️ Habilidades</li>
+          <li data-open="contact" data-i18n="smContact">🌐 Contato</li>
+          <li id="sm-portfolio" data-i18n="smPortfolio">✨ Portfólio completo</li>
+        </ul>
+      </div>
+      <div class="sm-foot"><button id="sm-off" data-i18n="off">⏻ Desligar</button></div>
+    </div>
+    <div id="xp-taskbar">
+      <button id="xp-start"><i></i><span data-i18n="start">iniciar</span></button>
+      <div id="xp-tasks"></div>
+      <div id="xp-tray"><button id="xp-exit" data-i18n="room">↩ quarto</button><span id="xp-clock"></span></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

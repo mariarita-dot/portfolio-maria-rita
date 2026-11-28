@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Maria Rita · Portfólio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="portfolio.css" />
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="#inicio" aria-label="Maria Rita">
+        <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M6 30V9l7 6 7-11 7 11 7-6v21" /></svg>
+        <span>maria rita</span>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#sobre" data-i18n="navAbout">Sobre</a>
+        <a href="#modelos" data-i18n="navModels">Modelos 3D</a>
+        <a href="#experiencia" data-i18n="navExp">Experiência</a>
+        <a href="#projetos" data-i18n="navProjects">Projetos</a>
+        <a href="#contato" data-i18n="navContact">Contato</a>
+      </nav>
+      <div class="top-actions">
+        <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="pt">PT</button><button data-lang="en">EN</button></div>
+        <a class="btn ghost small" href="index.html" data-i18n="backRoom">↩ Quarto 3D</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="eyebrow" data-i18n="eyebrow">fullstack developer · 3d artist</p>
+        <h1><span data-i18n="hi">Oi, eu sou a</span> <em>Maria Rita.</em></h1>
+        <p class="lead" id="lead"></p>
+        <div class="cta">
+          <a class="btn" id="cv-link" href="#" target="_blank" rel="noopener" data-i18n="cv">Currículo (PDF)</a>
+          <a class="btn ghost" id="li-link" href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" id="gh-link" href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="status mono" data-i18n="status">☕ movida a café · 📚 sempre lendo algo · 🌿 cercada de plantas</p>
+      </div>
+      <figure class="stage" id="hero-stage">
+        <canvas id="hero-canvas" aria-label="Modelo 3D"></canvas>
+        <figcaption class="mono"><span id="hero-model-name"></span> · <span data-i18n="dragHint">arraste para girar</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="sobre" class="wrap section about">
+      <h2 class="h2" data-i18n="navAbout">Sobre</h2>
+      <div class="about-grid">
+        <div class="about-bio" id="bio"></div>
+        <aside class="about-side">
+          <div class="side-block"><h3 class="h3" data-i18n="offCode">Fora do código</h3><ul class="plain" id="hobbies"></ul></div>
+          <div class="side-block"><h3 class="h3" data-i18n="education">Formação</h3><ul class="plain" id="edu"></ul></div>
+          <div class="side-block"><h3 class="h3" data-i18n="languages">Idiomas</h3><ul class="plain" id="langs"></ul></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="modelos" class="wrap section">
+      <div class="section-head"><h2 class="h2" data-i18n="navModels">Modelos 3D</h2><p class="muted" data-i18n="modelsSub">Feitos por mim no Blender. Clique para girar em 3D.</p></div>
+      <div class="models" id="models"></div>
+    </section>
+
+    <section id="experiencia" class="wrap section">
+      <h2 class="h2" data-i18n="navExp">Experiência</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section id="projetos" class="wrap section">
+      <div class="section-head"><h2 class="h2" data-i18n="navProjects">Projetos</h2><p class="muted" data-i18n="projectsSub">Alguns repositórios pessoais.</p></div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <section id="habilidades" class="wrap section">
+      <h2 class="h2" data-i18n="skills">Habilidades</h2>
+      <div class="skills" id="skills"></div>
+    </section>
+
+    <section id="contato" class="wrap section contact">
+      <h2 class="h2" data-i18n="navContact">Contato</h2>
+      <p class="lead" data-i18n="contactLead">Aberta a conversas sobre vagas, projetos e, claro, gatos.</p>
+      <div class="mail-row"><span class="mail mono" id="mail"></span><button class="btn small" id="copy-mail" data-i18n="copy">Copiar e-mail</button></div>
+      <ul class="contact-links" id="contact-links"></ul>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <div class="cats" aria-hidden="true">
+      <svg viewBox="0 0 48 40" class="cat tux"><path class="b" d="M8 38c0-12 4-20 16-20s16 8 16 20z"/><path class="b" d="M12 20l2-12 6 7h8l6-7 2 12a12 12 0 0 1-24 0z"/><path class="w" d="M20 26h8l-4 12z"/></svg>
+      <svg viewBox="0 0 48 40" class="cat tux"><path class="b" d="M8 38c0-12 4-20 16-20s16 8 16 20z"/><path class="b" d="M12 20l2-12 6 7h8l6-7 2 12a12 12 0 0 1-24 0z"/><path class="w" d="M20 26h8l-4 12z"/></svg>
+      <svg viewBox="0 0 48 40" class="cat tux"><path class="b" d="M8 38c0-12 4-20 16-20s16 8 16 20z"/><path class="b" d="M12 20l2-12 6 7h8l6-7 2 12a12 12 0 0 1-24 0z"/><path class="w" d="M20 26h8l-4 12z"/></svg>
+      <svg viewBox="0 0 48 40" class="cat siamese"><path class="c" d="M8 38c0-12 4-20 16-20s16 8 16 20z"/><path class="c" d="M12 20l2-12 6 7h8l6-7 2 12a12 12 0 0 1-24 0z"/><path class="p" d="M14 8l6 7-6 3zM34 8l-6 7 6 3zM19 24a5 4 0 0 0 10 0 5 5 0 0 1-10 0z"/></svg>
+    </div>
+    <p class="muted" data-i18n="footer">Feito com café, Blender e a supervisão de 4 gatos.</p>
+  </footer>
+
+  <dialog id="viewer">
+    <div class="viewer-in">
+      <canvas id="viewer-canvas"></canvas>
+      <div class="viewer-bar"><b id="viewer-title"></b><button class="btn small ghost" id="viewer-close" data-i18n="close">Fechar</button></div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script type="module" src="portfolio.js"></script>
+</body>
+</html>
